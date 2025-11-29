@@ -4,533 +4,185 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Reactory - Transforming Africa's Tech Talent</title>
-    <style>
-        /* == RESET AND BASE STYLES ==*/
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
-        
-        body {
-            color: #333;
-            line-height: 1.6;
-            background-color: #f8f9fa;
-        }
-        
-        a {
-            text-decoration: none;
-            color: inherit;
-        }
-        
-        ul {
-            list-style: none;
-        }
-        
-        .container {
-            width: 90%;
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-        
-        /* ============================================
-           HEADER STYLES
-           ============================================ */
-        header {
-            background-color: #fff;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-            position: sticky;
-            top: 0;
-            z-index: 100;
-        }
-        
-        .header-container {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 20px 0;
-        }
-        
-        .logo {
-            font-size: 24px;
-            font-weight: 700;
-            color: #2c3e50;
-        }
-        
-        .logo span {
-            color: #3498db;
-        }
-        
-        nav ul {
-            display: flex;
-            gap: 30px;
-        }
-        
-        nav a {
-            font-weight: 500;
-            transition: color 0.3s;
-        }
-        
-        nav a:hover {
-            color: #3498db;
-        }
-        
-        .search-bar {
-            display: flex;
-            align-items: center;
-            background-color: #f5f7fa;
-            border-radius: 20px;
-            padding: 8px 15px;
-            width: 250px;
-        }
-        
-        .search-bar input {
-            border: none;
-            background: transparent;
-            width: 100%;
-            padding: 5px;
-            outline: none;
-        }
-        
-        /* ============================================
-           HERO SECTION STYLES
-           ============================================ */
-        .hero {
-            background: linear-gradient(135deg, #3498db, #2c3e50);
-            color: white;
-            padding: 80px 0;
-            text-align: center;
-        }
-        
-        .hero h1 {
-            font-size: 2.8rem;
-            margin-bottom: 20px;
-            line-height: 1.2;
-        }
-        
-        .hero p {
-            font-size: 1.2rem;
-            max-width: 700px;
-            margin: 0 auto 40px;
-            opacity: 0.9;
-        }
-        
-        .cta-buttons {
-            display: flex;
-            justify-content: center;
-            gap: 20px;
-            flex-wrap: wrap;
-        }
-        
-        .btn {
-            padding: 12px 30px;
-            border-radius: 30px;
-            font-weight: 600;
-            transition: all 0.3s;
-            cursor: pointer;
-        }
-        
-        .btn-primary {
-            background-color: #e74c3c;
-            color: white;
-            border: none;
-        }
-        
-        .btn-primary:hover {
-            background-color: #c0392b;
-            transform: translateY(-2px);
-        }
-        
-        .btn-secondary {
-            background-color: transparent;
-            color: white;
-            border: 2px solid white;
-        }
-        
-        .btn-secondary:hover {
-            background-color: white;
-            color: #2c3e50;
-            transform: translateY(-2px);
-        }
-        
-        /* ============================================
-           ABOUT SECTION STYLES
-           ============================================ */
-        .about {
-            padding: 80px 0;
-            background-color: white;
-        }
-        
-        .about-content {
-            display: flex;
-            align-items: center;
-            gap: 50px;
-        }
-        
-        .about-text {
-            flex: 1;
-        }
-        
-        .about-text h2 {
-            font-size: 2.2rem;
-            margin-bottom: 20px;
-            color: #2c3e50;
-        }
-        
-        .about-text p {
-            margin-bottom: 20px;
-            color: #555;
-        }
-        
-        .about-image {
-            flex: 1;
-            background-color: #f5f7fa;
-            height: 400px;
-            border-radius: 10px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: #3498db;
-            font-size: 1.2rem;
-        }
-        
-        /* ============================================
-           PROGRAMS SECTION STYLES
-           ============================================ */
-        .programs {
-            padding: 80px 0;
-            background-color: #f8f9fa;
-        }
-        
-        .section-title {
-            text-align: center;
-            margin-bottom: 50px;
-        }
-        
-        .section-title h2 {
-            font-size: 2.2rem;
-            color: #2c3e50;
-            margin-bottom: 15px;
-        }
-        
-        .section-title p {
-            color: #666;
-            max-width: 600px;
-            margin: 0 auto;
-        }
-        
-        .program-cards {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 30px;
-        }
-        
-        .program-card {
-            background-color: white;
-            border-radius: 10px;
-            overflow: hidden;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
-            transition: transform 0.3s;
-        }
-        
-        .program-card:hover {
-            transform: translateY(-10px);
-        }
-        
-        .card-image {
-            height: 200px;
-            background-color: #3498db;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: white;
-            font-size: 1.5rem;
-            font-weight: 600;
-        }
-        
-        .card-content {
-            padding: 25px;
-        }
-        
-        .card-content h3 {
-            margin-bottom: 15px;
-            color: #2c3e50;
-        }
-        
-        .card-content p {
-            color: #666;
-            margin-bottom: 20px;
-        }
-        
-        .card-link {
-            color: #3498db;
-            font-weight: 600;
-            display: inline-flex;
-            align-items: center;
-        }
-        
-        .card-link:hover {
-            text-decoration: underline;
-        }
-        
-        /* ============================================
-           FOOTER STYLES
-           ============================================ */
-        footer {
-            background-color: #2c3e50;
-            color: white;
-            padding: 60px 0 20px;
-        }
-        
-        .footer-content {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: space-between;
-            gap: 40px;
-            margin-bottom: 40px;
-        }
-        
-        .footer-section {
-            flex: 1;
-            min-width: 200px;
-        }
-        
-        .footer-section h3 {
-            margin-bottom: 20px;
-            font-size: 1.2rem;
-            position: relative;
-            padding-bottom: 10px;
-        }
-        
-        .footer-section h3::after {
-            content: '';
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            width: 40px;
-            height: 3px;
-            background-color: #3498db;
-        }
-        
-        .footer-section ul li {
-            margin-bottom: 10px;
-        }
-        
-        .footer-section ul li a:hover {
-            color: #3498db;
-        }
-        
-        .footer-bottom {
-            text-align: center;
-            padding-top: 20px;
-            border-top: 1px solid rgba(255, 255, 255, 0.1);
-            font-size: 0.9rem;
-            opacity: 0.7;
-        }
-        
-        /* ============================================
-           RESPONSIVE DESIGN
-           ============================================ */
-        @media (max-width: 992px) {
-            .about-content {
-                flex-direction: column;
-            }
-            
-            .about-image {
-                width: 100%;
-            }
-        }
-        
-        @media (max-width: 768px) {
-            .header-container {
-                flex-direction: column;
-                gap: 20px;
-            }
-            
-            nav ul {
-                flex-wrap: wrap;
-                justify-content: center;
-            }
-            
-            .search-bar {
-                width: 100%;
-            }
-            
-            .hero h1 {
-                font-size: 2.2rem;
-            }
-            
-            .hero p {
-                font-size: 1rem;
-            }
-            
-            .cta-buttons {
-                flex-direction: column;
-                align-items: center;
-            }
-            
-            .btn {
-                width: 200px;
-            }
-            
-            .about, .programs {
-                padding: 60px 0;
-            }
-        }
-        
-        @media (max-width: 480px) {
-            .hero {
-                padding: 50px 0;
-            }
-            
-            .hero h1 {
-                font-size: 1.8rem;
-            }
-            
-            .program-cards {
-                grid-template-columns: 1fr;
-            }
-        }
-    </style>
+  <link rel="stylesheet" href="Styles.css">
+    
 </head>
 <body>
-    <!-- Header Section -->
+     <!-- Navigation Bar -->
     <header>
-        <div class="container header-container">
-            <div class="logo">Reac<span>tory</span></div>
-            <nav>
-                <ul>
-                    <li><a href="#">Course</a></li>
-                    <li><a href="#">Financial Aid</a></li>
+        <div class="container">
+            <nav class="navbar">
+                <div class="logo">
+                    <span>R</span><span>e</span><span>f</span><span>a</span><span>c</span><span>t</span><span>o</span><span>r</span><span>y</span>
+                </div>
+                
+                <ul class="nav-menu">
+                    <li><a href="#" class="dropdown">About Us</a></li>
+                    <li><a href="#" class="dropdown">Courses</a></li>
+                    <li><a href="#" class="dropdown">Financial Aid</a></li>
                     <li><a href="#">Tech Talent</a></li>
                     <li><a href="#">Partnerships</a></li>
-                    <li><a href="#">Stores</a></li>
+                    <li><a href="#">Stories</a></li>
                     <li><a href="#">Contact</a></li>
                     <li><a href="#">FAQs</a></li>
                 </ul>
+                
+                <div class="search-btn">
+                    <i class="fas fa-search"></i>
+                </div>
+                
+                <div class="mobile-toggle">
+                    <i class="fas fa-bars"></i>
+                </div>
             </nav>
-            <div class="search-bar">
-                <input type="text" placeholder="Type here to search">
-            </div>
         </div>
     </header>
 
     <!-- Hero Section -->
     <section class="hero">
         <div class="container">
-            <h1>Transforming Africa's Tech Talent for the Future</h1>
-            <p>Tech programs by and for the Tech industry.</p>
-            <div class="cta-buttons">
-                <a href="#" class="btn btn-primary">Partner with us →</a>
-                <a href="#" class="btn btn-secondary">Explore Programs →</a>
-                <a href="#" class="btn btn-secondary">Hire Talent →</a>
+            <div class="hero-content">
+                <h1>Transforming Africa's Tech Talent for the Future</h1>
+                <p>Tech programs by and for the Tech Industry</p>
+                <div class="hero-buttons">
+                    <a href="#" class="btn btn-purple">Partner with us →<i class="fas fa-arrow-right"></i></a>
+                    <a href="#" class="btn btn-yellow">Explore Programs →<i class="fas fa-arrow-right"></i></a>
+                    <a href="#" class="btn btn-white">Hire Talent →<i class="fas fa-arrow-right"></i></a>
+                </div>
             </div>
         </div>
     </section>
 
-    <!-- About Section -->
+    <!-- About Refactory Section -->
     <section class="about">
         <div class="container">
-            <div class="about-content">
-                <div class="about-text">
-                    <h2>About Reactory</h2>
-                    <p>Reactory is a leading tech education platform dedicated to transforming Africa's tech talent landscape. We bridge the gap between traditional education and industry needs by providing practical, hands-on training in cutting-edge technologies.</p>
-                    <p>Our programs are designed in collaboration with industry experts to ensure our graduates are job-ready and equipped with the skills needed to thrive in the rapidly evolving tech ecosystem.</p>
-                    <a href="#" class="btn btn-primary">Learn More About Us</a>
+            <div class="about-grid">
+                <div class="about-content">
+                    <h2>Refactory Academy</h2>
+                    <h3>Empowering Uganda's Next Generation of Tech Talent</h3>
+                    <p>Refactory is a software-skilling academy that equips learners with the technical and professional skills needed to thrive in the digital economy. Our programs are designed to bridge the gap between traditional education and industry needs.</p>
+                    <p>Refactory Academy is revolutionizing tech education in Uganda by providing hands-on, project-based learning experiences that prepare students for real-world challenges in software development and technology.</p>
+                    <a href="#" class="btn btn-yellow">Learn more <i class="fas fa-arrow-right"></i></a>
                 </div>
                 <div class="about-image">
-                    <img src="refactory team."alt="refactory team">
+                    <img src="https://refactory.academy/wp-content/uploads/2025/08/0G2A8223-1536x1024.jpg" alt="Refactory Team" width="auto" height="400">
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Programs Section -->
-    <section class="programs">
+    <!-- Featured Courses Section -->
+    <section class="courses">
         <div class="container">
-            <div class="section-title">
-                <h2>Our Programs</h2>
-                <p>Comprehensive tech education programs designed to launch your career in technology</p>
+            <div class="courses-header">
+                <h3>Start Your Dream Career!</h3>
+                <h2>Explore Featured Courses</h2>
             </div>
-            <div class="program-cards">
-                <div class="program-card">
-                    <div class="card-image">
-                        Web Development
+            
+            <div class="courses-grid">
+                <!-- Course Card 1 -->
+                <div class="course-card">
+                    <div class="course-image">
+                        <img src="https://refactory.academy/wp-content/uploads/2025/08/MAL_6149-768x512.jpg" alt="Foundational Courses">
                     </div>
-                    <div class="card-content">
-                        <h3>Full-Stack Web Development</h3>
-                        <p>Master front-end and back-end technologies to build modern web applications. Learn HTML, CSS, JavaScript, React, Node.js, and more.</p>
-                        <a href="#" class="card-link">Learn More →</a>
-                    </div>
-                </div>
-                <div class="program-card">
-                    <div class="card-image">
-                        Data Science
-                    </div>
-                    <div class="card-content">
-                        <h3>Data Science & Analytics</h3>
-                        <p>Unlock the power of data with Python, machine learning, and statistical analysis. Transform data into actionable insights.</p>
-                        <a href="#" class="card-link">Learn More →</a>
+                    <div class="course-content">
+                        <h3>Foundational Courses</h3>
+                        <p>These courses build the essential knowledge and skills needed to start a career in technology. Perfect for beginners with no prior coding experience.</p>
+                        <a href="#" class="btn btn-yellow">Learn more <i class="fas fa-arrow-right"></i></a>
                     </div>
                 </div>
-                <div class="program-card">
-                    <div class="card-image">
-                        UI/UX Design
+                
+                <!-- Course Card 2 -->
+                <div class="course-card">
+                    <div class="course-image">
+                        <img src="https://refactory.academy/wp-content/uploads/2025/09/MAL_6245-768x512.jpg" alt="Apprenticeship Course">
                     </div>
-                    <div class="card-content">
-                        <h3>UI/UX Design</h3>
-                        <p>Create intuitive and beautiful digital experiences. Learn user research, wireframing, prototyping, and design principles.</p>
-                        <a href="#" class="card-link">Learn More →</a>
+                    <div class="course-content">
+                        <h3>Apprenticeship Course</h3>
+                        <p>Designed to provide aspiring software developers with hands-on experience working on real projects under the guidance of industry experts.</p>
+                        <a href="#" class="btn btn-yellow">Learn more <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                
+                <!-- Course Card 3 -->
+                <div class="course-card">
+                    <div class="course-image">
+                        <img src="https://refactory.academy/wp-content/uploads/2025/07/MAL_6484-768x512.jpeg" alt="Advanced Courses">
+                    </div>
+                    <div class="course-content">
+                        <h3>Advanced Courses</h3>
+                        <p>Go beyond the basics to develop mastery in specialized areas of software development, including advanced frameworks and architectures.</p>
+                        <a href="#" class="btn btn-yellow">Learn more <i class="fas fa-arrow-right"></i></a>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Footer Section -->
+    <!-- Footer -->
     <footer>
         <div class="container">
-            <div class="footer-content">
-                <div class="footer-section">
-                    <h3>About Us</h3>
-                    <ul>
-                        <li><a href="#">Our Story</a></li>
-                        <li><a href="#">Team</a></li>
-                        <li><a href="#">Careers</a></li>
-                        <li><a href="#">Press</a></li>
-                    </ul>
+            <div class="footer-grid">
+                <!-- Column 1: About Refactory -->
+                <div class="footer-column">
+                    <div class="footer-logo">Refactory</div>
+                    <div class="footer-about">
+                        <p>Refactory is a Tech skilling Academy that equips learners with the technical and professional skills needed to thrive in the digital economy.</p>
+                        <div class="social-icons">
+                            <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                            <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                            <a href="#" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+                            <a href="#" class="social-icon"><i class="fab fa-youtube"></i></a>
+                        </div>
+                    </div>
                 </div>
-                <div class="footer-section">
-                    <h3>Programs</h3>
-                    <ul>
-                        <li><a href="#">Web Development</a></li>
-                        <li><a href="#">Data Science</a></li>
-                        <li><a href="#">UI/UX Design</a></li>
-                        <li><a href="#">Mobile Development</a></li>
-                    </ul>
-                </div>
-                <div class="footer-section">
+                
+                <!-- Column 2: Resources -->
+                <div class="footer-column">
                     <h3>Resources</h3>
-                    <ul>
-                        <li><a href="#">Blog</a></li>
-                        <li><a href="#">Events</a></li>
-                        <li><a href="#">Community</a></li>
-                        <li><a href="#">Support</a></li>
+                    <ul class="footer-links">
+                        <li><a href="#">Stories</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">FAQs</a></li>
+                        <li><a href="#">Testimonials</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
                     </ul>
                 </div>
-                <div class="footer-section">
-                    <h3>Connect</h3>
-                    <ul>
-                        <li><a href="#">Twitter</a></li>
-                        <li><a href="#">LinkedIn</a></li>
-                        <li><a href="#">Instagram</a></li>
-                        <li><a href="#">Facebook</a></li>
-                    </ul>
+                
+                <!-- Column 3: Get in touch -->
+                <div class="footer-column">
+                    <h3>Get in touch</h3>
+                    <div class="contact-info">
+                        <div class="contact-item">
+                            <i class="fas fa-phone"></i>
+                            <span>+256 (0) 393254046</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fab fa-whatsapp"></i>
+                            <span>+256 (0) 759243109</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <span>partnerships@refactory.ac.ug</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <span>study@refactory.ac.ug</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Column 4: Visit us -->
+                <div class="footer-column">
+                    <h3>Visit us</h3>
+                    <p>Refactory Academy, 2nd Floor, Clarke International University, Kawagga Close off Kalungi Road, Muyenga</p>
+                    <a href="#" class="location-link">Location <i class="fas fa-arrow-right"></i></a>
                 </div>
             </div>
-            <div class="footer-bottom">
-                <p>&copy; 2025 Reactory. All rights reserved.</p>
+            
+            <div class="copyright">
+                <p>© 2025 Refactory. All Rights Reserved.</p>
             </div>
         </div>
     </footer>
